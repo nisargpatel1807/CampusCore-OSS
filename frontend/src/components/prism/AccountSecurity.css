@@ -1,0 +1,35 @@
+.phase7-change-password { display:grid; gap:14px; padding: clamp(14px,3vw,22px); }
+.phase7-change-password header { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--prism-tone-100,#dbeafe); border-radius:13px; background:linear-gradient(120deg,var(--prism-tone-50,#eff6ff),#fff); color:#334155; font-size:.82rem; }
+.phase7-change-password header svg { flex:none; width:25px; height:25px; color:var(--prism-action,#0369a1); }
+.phase7-password-field { display:grid; gap:5px; min-width:0; }
+.phase7-password-field label,.prism-form .phase7-password-field label { font-size:.81rem; font-weight:700; color:#263750; }
+.phase7-password-field .prism-password { position:relative; min-width:0; }
+.prism-form .phase7-password-field .prism-password { border:0; padding:0; box-shadow:none; background:transparent; min-height:0; }
+.phase7-password-field .prism-password input { width:100%; height:44px; box-sizing:border-box; padding:9px 52px 9px 12px; margin:0; border:1px solid #c3d0df; border-radius:11px; background:#fff; color:#19283f; }
+.phase7-password-field .prism-password input:focus { outline:2px solid var(--prism-action,#0369a1); outline-offset:1px; }
+.phase7-password-field .prism-password input[aria-invalid="true"] { border-color:#dc2626; }
+.phase7-password-field .prism-password button { position:absolute; inset:1px 1px 1px auto; min-width:44px; display:grid; place-items:center; padding:0; border:0; border-radius:10px; color:var(--prism-action,#0369a1); background:none; }
+.phase7-password-field .prism-password button:hover { background:var(--prism-tone-50,#eff6ff); }
+.phase7-password-field .prism-password button svg { width:19px; height:19px; }
+.phase7-strength { border:1px solid #e3eaf4; border-radius:11px; padding:9px 11px; background:#f8fafd; color:#3e516a; font-size:.76rem; }
+.phase7-strength-label { display:flex; gap:8px; justify-content:space-between; }
+.phase7-strength[data-strength="weak"] { --phase7-meter:#b91c1c; }
+.phase7-strength[data-strength="medium"] { --phase7-meter:#92400e; }
+.phase7-strength[data-strength="strong"] { --phase7-meter:#047857; }
+.phase7-strength-label strong { color:var(--phase7-meter,#3e516a); }
+.phase7-strength-bars { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin:6px 0 8px; }
+.phase7-strength-bars i { height:4px; border-radius:8px; background:#dce6ef; transition:background-color 160ms ease; }
+.phase7-strength:not([data-strength="empty"]) i:first-child,
+.phase7-strength[data-strength="medium"] i:nth-child(2), .phase7-strength[data-strength="strong"] i { background:var(--phase7-meter); }
+.phase7-strength ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 8px; margin:0; padding:0; list-style:none; }
+.phase7-strength li[data-met="true"] { color:#047252; }
+.phase7-password-error { margin:0; color:#a62022; font-size:.78rem; }
+.phase7-password-success { margin:10px 16px 0; padding:10px 12px; border:1px solid #a7dfc7; border-radius:10px; color:#145541; background:#e9f9f1; font-size:.83rem; }
+.phase7-password-success p { margin:4px 0 0; }
+.phase7-change-password footer { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.prism-workspace-shell .phase7-change-password footer button { min-height:44px; padding:6px 13px; display:inline-flex; align-items:center; gap:6px; }
+.phase7-change-password footer .prism-primary { color:#fff; }
+.phase7-change-password button:disabled { opacity:.58; cursor:not-allowed; }
+.phase7-spinner { width:14px; height:14px; border-radius:50%; border:2px solid currentColor; border-inline-end-color:transparent; animation:phase7-spin .7s linear infinite; }
+@keyframes phase7-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .phase7-spinner { animation:none; } .phase7-strength-bars i { transition:none; } }

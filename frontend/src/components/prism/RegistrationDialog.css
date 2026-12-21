@@ -1,0 +1,72 @@
+﻿.registration-overlay.prism-workspace-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1200 !important;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(31 16 29 / .52);
+  color: #20263a;
+}
+.registration-form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(880px, 100%);
+  max-height: min(88dvh, calc(100dvh - 32px));
+  overflow: hidden;
+  border: 1px solid #ead9e1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(57 14 35 / .22);
+  font: inherit;
+}
+.registration-header,.registration-footer {display:flex;align-items:center;gap:12px;padding:16px 22px;background:#fff}
+.registration-header {justify-content:space-between;border-bottom:1px solid #f0e5eb}
+.registration-header h3 {margin:0;color:#262036;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750}
+.registration-header p {margin:4px 0 0;color:#535c70;font-size:.85rem}
+.registration-body {overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;scroll-padding-block:12px;padding:16px 14px;display:grid;align-content:start;gap:14px}
+.registration-section {min-width:0;margin:0;padding:9px 0 0;border:0;border-top:1px solid #f0e5eb}
+.registration-section legend,.registration-programs legend {padding-right:8px;color:#7c2147;font-size:.81rem;font-weight:750}
+.registration-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px 16px}
+.registration-field {display:grid;gap:5px;min-width:0;color:#394056;font-size:.82rem;font-weight:650}
+.registration-field input,.registration-field select {display:block;width:100%;min-width:0;min-height:44px;border:1px solid #d9dce6;border-radius:10px;padding:7px 11px;background:#fff;color:#20263a;font:inherit;font-size:.9rem;font-weight:450}
+.registration-field :is(input[readonly],input:disabled,select:disabled) {background:#f6f5f8;color:#606575}
+.registration-form :focus-visible {outline:2px solid #a51c50;outline-offset:2px}
+.registration-wide {grid-column:1 / -1}
+.registration-footer {justify-content:flex-end;border-top:1px solid #f0e5eb}
+.registration-primary,.registration-cancel {min-height:44px;padding:6px 15px;border:1px solid #e5dbe2;border-radius:10px;font-size:.86rem;font-weight:700}
+.registration-primary {background:#9b1648;color:#fff;border-color:#9b1648}
+.registration-primary:hover:not(:disabled) {background:#771036}
+.registration-cancel:hover:not(:disabled) {background:#f9eef4}
+.registration-form button:disabled {opacity:.6}
+.registration-photo {display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
+.registration-photo img {width:44px;height:44px;border-radius:10px;object-fit:cover}
+.registration-photo small {flex-basis:100%}
+.registration-form small,.registration-programs small {color:#535c70;font-size:.78rem}
+.registration-error {padding:8px 10px;border-radius:8px;background:#fff0f2;color:#901431;font-size:.83rem}
+.registration-programs fieldset {margin:0;display:grid;gap:7px}
+.registration-programs fieldset label {display:flex;align-items:center;gap:7px;font-size:.83rem}
+.registration-link {margin-top:6px;color:#861744;text-decoration:underline;font-size:.8rem}
+@media(max-width:600px) {
+  .registration-overlay.prism-workspace-dialog {padding:8px}
+  .registration-form {max-height:calc(100dvh - 16px)}
+  .registration-header,.registration-footer,.registration-body {padding:12px 14px}
+  .registration-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:500px) {
+  .registration-form {max-height:calc(100dvh - 16px)}
+  .registration-header,.registration-footer {padding-block:8px}
+}
+
+.registration-form :is(.registration-section, .registration-grid, .registration-field) {min-inline-size:0}
+.registration-field :is(input, select) {box-sizing:border-box}
+.registration-field input[readonly] {color:#394056;background:#f4f6fa;border-color:#d9dce6}
+
+.registration-toast {
+  position:absolute; z-index:1; inset-block-start:16px; inset-inline-start:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100% - 32px); padding:9px 16px; border-radius:10px;
+  background:#171717; color:#fff; box-shadow:0 6px 20px rgb(0 0 0 / .22); font-size:.875rem;
+  pointer-events:none;
+}
+.registration-password-with-hint {display:grid;gap:5px;min-width:0}
+.registration-password-with-hint .phase7-password-field label {color:#394056;font-size:.82rem;font-weight:650}

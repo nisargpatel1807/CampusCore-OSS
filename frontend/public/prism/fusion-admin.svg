@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" fill="none"><defs>
+<linearGradient id="front" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fda4af"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+<linearGradient id="side" x2="1" y2="1"><stop stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+<linearGradient id="accent" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fdba9a"/></linearGradient>
+<radialGradient id="shadow"><stop stop-color="#be123c" stop-opacity=".23"/><stop offset="1" stop-color="#be123c" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="262" cy="188" rx="187" ry="24" fill="url(#shadow)"/><path d="M57 154c85 36 128-56 220-71 63-10 130 16 182 40M34 168c108 32 161-61 242-72 69-9 143 15 208 37" stroke="#fff" stroke-width="2" opacity=".83"/><path d="m43 85 23-15 22 10-11 22-25 3zm376-44 14-15 23 8-6 20-22 4z" fill="url(#accent)" stroke="#fff" stroke-width="2"/><path d="m96 154 153-63 160 58-158 46z" fill="url(#accent)" stroke="#fff" stroke-width="2"/><path d="m96 154 155 41 158-46v13l-155 46-158-42z" fill="url(#front)" stroke="#fff"/>
+<g transform="rotate(-10 260 99)"><rect x="157" y="34" width="206" height="125" rx="23" fill="url(#side)"/><rect x="146" y="25" width="206" height="125" rx="23" fill="#fff8fb" stroke="#fff" stroke-width="3"/>
+<path d="M169 62h158m-148 21h140m-140 23h140m-140 22h140" stroke="#fda4af" opacity=".68"/><circle cx="170" cy="43" r="5" fill="#fb7185"/><path d="M183 43h44" stroke="#fda4af" stroke-width="4" stroke-linecap="round"/>
+<path d="M185 127v-18h21v18zm30 0v-29h21v29zm30 0V87h21v40zm30 0V73h21v54z" fill="url(#front)"/><path d="m182 105 38-15 27 3 54-30" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round"/><circle cx="301" cy="63" r="4" fill="#9f1239"/></g>
+<path d="m89 143 21-54 23-12 25 23-13 62-23 19z" fill="url(#front)" stroke="#fff" stroke-width="2"/><path d="m110 89 12 92 23-19 13-62-25-23-10 39z" fill="url(#side)" opacity=".65"/>
+<path d="m349 143 24-79 32-19 35 34-9 74-40 25z" fill="url(#accent)" stroke="#fff" stroke-width="2"/><path d="m373 64 18 114 40-25 9-74-35-34-17 49z" fill="url(#front)" opacity=".7"/></svg>

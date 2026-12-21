@@ -1,0 +1,272 @@
+:root {
+  --fusion-decor: 0;
+  --fusion-content: 1;
+  --fusion-navigation: 20;
+  --fusion-popover: 30;
+  --fusion-notification: 34;
+  --fusion-drawer-backdrop: 44;
+  --fusion-drawer: 45;
+  --fusion-modal: 60;
+  --fusion-nested: 70;
+  --fusion-tooltip: 75;
+  --fusion-toast: 80;
+}
+
+[data-prism-role="general"] { --fusion-a:#c7d2fe; --fusion-b:#fbcfe8; --fusion-c:#a5f3fc; --fusion-d:#fed7aa; }
+[data-prism-role="admin"] { --fusion-a:#fb7185; --fusion-b:#fdba9a; --fusion-c:#c4b5fd; --fusion-d:#fde6b8; }
+[data-prism-role="teacher"] { --fusion-a:#a78bfa; --fusion-b:#d8b4fe; --fusion-c:#a7f3d0; --fusion-d:#fed7aa; }
+[data-prism-role="student"] { --fusion-a:#38bdf8; --fusion-b:#67e8f9; --fusion-c:#c4b5fd; --fusion-d:#fdba74; }
+[data-prism-role="staff"] { --fusion-a:#34d399; --fusion-b:#5eead4; --fusion-c:#bef264; --fusion-d:#fcd34d; }
+[data-prism-role] {
+  --fusion-ink: #172441;
+  --fusion-edge: color-mix(in srgb, var(--prism-tone-200) 26%, #dbe3ef);
+  --fusion-shadow: inset 0 1px 1px #fff, 0 3px 8px #2434500a, 0 18px 38px -28px #162c5880;
+  --fusion-mesh:
+    radial-gradient(ellipse at 9% 11%, color-mix(in srgb, var(--fusion-b) 39%, white), transparent 42%),
+    radial-gradient(ellipse at 88% 7%, color-mix(in srgb, var(--fusion-c) 48%, white), transparent 49%),
+    radial-gradient(ellipse at 92% 86%, color-mix(in srgb, var(--fusion-d) 44%, white), transparent 52%),
+    linear-gradient(145deg, #f9faff 15%, var(--prism-tone-50) 55%, #f4f7fd);
+}
+.prism-workspace-shell, .prism { background: var(--fusion-mesh) !important; }
+.prism-workspace-shell .prism-overview { padding: clamp(12px,2vw,26px) !important; gap: 13px; }
+.prism-workspace-shell :is(.cc-main-container,.cc-admin-main,.prism-service-main) { background: transparent !important; min-inline-size: 0; }
+.prism-workspace-shell .prism-overview > .prism-surface { margin-block: 0; }
+
+.prism-workspace-shell .prism-sidebar[class] {
+  position: relative; z-index: var(--fusion-navigation);
+  height: calc(100% - 24px); margin: 12px 0 12px 12px;
+  border: 1px solid #fff; border-radius: 25px;
+  background: linear-gradient(140deg,#fff 40%,color-mix(in srgb,var(--fusion-c) 12%,#fff) 76%, var(--prism-tone-50)) !important;
+  box-shadow: inset 0 1px 1px #fff, 0 12px 35px -18px #26376160;
+}
+.prism-workspace-shell .prism-sidebar nav { scrollbar-color: color-mix(in srgb,var(--prism-tone-400) 50%,#bbb) transparent; }
+.prism-workspace-shell .prism-sidebar nav > p { color: #44516c; letter-spacing: .09em; }
+.fusion-brand { display: grid; align-items: center; justify-items: start; gap: 5px; padding: 2px 4px 13px; }
+.fusion-brand img:first-child { width: min(100%,185px); height: auto; }
+.fusion-brand img:nth-child(2) { display: none; width: 38px; height: 38px; }
+.fusion-brand .fusion-workspace-badge {
+  display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 4px 8px;
+  background: linear-gradient(120deg,var(--prism-tone-50),color-mix(in srgb,var(--fusion-c) 22%,white));
+  border: 1px solid #fff; color: var(--prism-tone-800); font-size: .625rem; font-weight: 800;
+}
+.fusion-brand .fusion-workspace-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--prism-action); }
+.prism-sidebar.cc-sidebar-collapsed .fusion-brand { justify-items: center; padding-inline: 0; }
+.prism-sidebar.cc-sidebar-collapsed .fusion-brand :is(img:first-child,.fusion-workspace-badge) { display: none; }
+.prism-sidebar.cc-sidebar-collapsed .fusion-brand img:nth-child(2) { display: block; }
+.prism-sidebar nav button, .prism-sidebar nav a { --fusion-icon: var(--fusion-a); }
+.prism-sidebar nav button:nth-child(4n+2) { --fusion-icon: var(--fusion-b); }
+.prism-sidebar nav button:nth-child(4n+3) { --fusion-icon: var(--fusion-c); }
+.prism-sidebar nav button:nth-child(4n) { --fusion-icon: var(--fusion-d); }
+.prism-workspace-shell .prism-sidebar :is(nav button, nav a) .prism-nav-glyph {
+  border: 1px solid #fff; border-radius: 10px;
+  background: linear-gradient(145deg,#fff 10%,color-mix(in srgb,var(--fusion-icon) 55%,white));
+  color: var(--prism-tone-800); box-shadow: inset 0 1px #fff,0 3px 7px #273e5620;
+  transition: scale var(--prism-micro), box-shadow var(--prism-micro);
+}
+.prism-workspace-shell .prism-sidebar nav button:hover .prism-nav-glyph { scale: 1.08; }
+.prism-workspace-shell .prism-sidebar nav button.bg-white {
+  background: linear-gradient(105deg,var(--prism-tone-100),color-mix(in srgb,var(--fusion-c) 24%,white));
+  color: var(--prism-tone-900); border-radius: 13px;
+  box-shadow: inset 3px 0 var(--prism-action), inset 0 1px #fff,0 4px 11px -9px #161b42;
+}
+.prism-workspace-shell .prism-sidebar :is(.cc-signout,.cc-signout-button) {
+  background: linear-gradient(#fff,#fff1f2); border-radius: 13px; box-shadow: inset 0 1px #fff, 0 4px 12px -10px #be123c;
+}
+.prism-workspace-shell.cc-admin-shell > .cc-sidebar-toggle { left: 248px !important; }
+.prism-workspace-shell.cc-admin-shell > .cc-sidebar-collapsed + .cc-sidebar-toggle { left: 72px !important; }
+
+.prism-workspace-shell .prism-workspace-bar {
+  position: relative; z-index: var(--fusion-navigation); margin: 12px 14px 0 12px;
+  border: 1px solid #fff; border-radius: 20px;
+  background: linear-gradient(120deg,#fff,#fffffff2);
+  box-shadow: var(--fusion-shadow);
+}
+.prism-workspace-context h1 { letter-spacing: -.025em; color: var(--fusion-ink); }
+.prism-context-trail [aria-current] { padding: 2px 6px; background: var(--prism-tone-50); border-radius: 12px; }
+.prism-workspace-shell .prism-profile-trigger, .prism-workspace-shell .cc-notification-anchor > button {
+  border-color: #fff; background: linear-gradient(#fff,var(--prism-tone-50)); box-shadow: var(--fusion-shadow);
+}
+.prism-profile-trigger > div:first-child { border: 1px solid #fff; box-shadow: 0 0 0 1px var(--fusion-edge); }
+.prism-workspace-shell .cc-notification-anchor button[aria-expanded="true"] { background: var(--prism-tone-100); }
+.fusion-notification {
+  position: fixed; inset: var(--overlay-top) auto auto var(--overlay-left); width: var(--overlay-width);
+  max-height: var(--overlay-height); z-index: var(--fusion-notification);
+  display: flex; flex-direction: column; overflow: hidden; outline-offset: -2px;
+  border: 1px solid var(--fusion-edge); border-radius: 19px; background: #fff;
+  box-shadow: 0 14px 48px #111c4354, inset 0 1px #fff;
+  font-family: Inter,"Segoe UI",sans-serif; color: var(--fusion-ink);
+  animation: fusion-overlay-enter 180ms ease-out;
+}
+.fusion-notification > :first-child { flex: none; background: linear-gradient(110deg,var(--prism-tone-50),#fff); }
+.fusion-notification .fusion-notification-list { min-block-size: 0; max-block-size: 425px; overscroll-behavior: contain; }
+.fusion-notification :is(.text-gray-400,.text-blue-600) { color: #475569; }
+.fusion-notification .prism-nav-glyph { color: var(--prism-tone-800); }
+.fusion-notification :focus-visible { outline: 2px solid var(--prism-action); outline-offset: -2px; }
+@keyframes fusion-overlay-enter { from { opacity:0; translate:0 -4px; } to { opacity:1; translate:0 0; } }
+
+.prism-workspace-shell .prism-workspace-hero, .prism-welcome-hero, .prism-auth-hero {
+  background:
+    radial-gradient(ellipse at 89% 20%, color-mix(in srgb,var(--fusion-c) 65%,#fff), transparent 51%),
+    radial-gradient(ellipse at 88% 100%, color-mix(in srgb,var(--fusion-b) 66%,#fff), transparent 62%),
+    radial-gradient(ellipse at 62% -5%,color-mix(in srgb,var(--fusion-a) 34%,#fff),transparent 55%),
+    linear-gradient(115deg,#fff 22%,var(--prism-tone-50));
+  box-shadow: var(--fusion-shadow);
+  border: 1px solid #fff;
+}
+.prism-workspace-shell .prism-workspace-hero {
+  grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr);
+  min-height: 148px; padding-block: 8px;
+}
+.prism-workspace-hero h2 { color: var(--prism-tone-950); font-size: clamp(1.35rem,3vw,2.35rem); }
+.prism-workspace-shell .prism-workspace-hero img { max-height: 150px; filter: drop-shadow(0 7px 9px #26317223); }
+.prism-workspace-hero::before { border: 1px solid #fff; box-shadow: 0 -10px 0 #fff5,0 -24px 0 #fff3,0 -40px 0 #fff2; pointer-events: none; }
+.prism-welcome-hero { min-height: 238px; }
+
+.prism-workspace-shell .prism-kpi-grid { grid-template-columns: 1.24fr 1fr 1fr; }
+.prism-workspace-shell[data-prism-role="admin"] .prism-kpi-grid { grid-template-columns: 1.24fr repeat(3,1fr); }
+.prism-workspace-shell .prism-kpi-grid .prism-kpi { grid-column: auto; }
+.prism-kpi { --fusion-tile: var(--fusion-a); }
+.prism-kpi:nth-child(2) { --fusion-tile:var(--fusion-b); }
+.prism-kpi:nth-child(3) { --fusion-tile:var(--fusion-c); }
+.prism-kpi:nth-child(4) { --fusion-tile:var(--fusion-d); }
+.prism-workspace-shell .prism-kpi {
+  min-height: 113px; padding: 12px 15px; border: 1px solid #fff; border-radius: 19px;
+  background: radial-gradient(ellipse at 100% 120%,color-mix(in srgb,var(--fusion-tile) 61%,#fff),transparent 68%),
+    linear-gradient(142deg,#fff, color-mix(in srgb,var(--fusion-tile) 36%,#fff));
+  box-shadow: var(--fusion-shadow);
+}
+.prism-kpi[data-featured] { --prism-glow: color-mix(in srgb,var(--fusion-tile) 27%,transparent); }
+.prism-kpi-label .prism-nav-glyph {
+  width: 34px; height: 34px; border: 1px solid #fff;
+  background: linear-gradient(145deg,#fff,color-mix(in srgb,var(--fusion-tile) 75%,#fff));
+  box-shadow: inset 0 1px #fff,0 4px 9px color-mix(in srgb,var(--fusion-tile) 50%,transparent);
+}
+.prism-workspace-shell .prism-kpi-value { color: var(--fusion-ink); }
+.prism-workspace-shell .prism-kpi:has(.prism-progress-ring) { padding-right: 56px; }
+
+.prism-workspace-shell :is(.prism-admin-actions,.prism-teacher-actions,.prism-student-deck,.prism-student-summary,.prism-service-grid) > :is(.prism-surface,section) {
+  border: 1px solid #fff; box-shadow: var(--fusion-shadow);
+  border-radius: 18px;
+}
+.prism-workspace-shell :is(.prism-admin-actions,.prism-teacher-actions,.prism-student-deck) > :first-child {
+  background: linear-gradient(135deg,#fff 32%,color-mix(in srgb,var(--fusion-c) 24%,#fff));
+}
+.prism-workspace-shell :is(.prism-admin-actions,.prism-teacher-actions,.prism-student-deck) > :nth-child(2) {
+  background: linear-gradient(135deg,#fff 25%,color-mix(in srgb,var(--fusion-d) 28%,#fff));
+}
+.prism-workspace-shell .prism-admin-actions > :last-child { background: linear-gradient(133deg,#fff,var(--prism-tone-50)); }
+.prism-workspace-shell .prism-primary, .prism .prism-button {
+  background: linear-gradient(125deg,var(--prism-action),var(--prism-tone-700));
+  box-shadow: inset 0 1px #ffffff45,0 4px 11px -5px var(--prism-tone-800);
+}
+.prism-workspace-shell .prism-control:is(.prism-secondary,.prism-tertiary) {
+  background: linear-gradient(#fff,#f6f8fc); border-color: var(--fusion-edge);
+}
+.prism-workspace-shell .prism-field {
+  background: linear-gradient(#fbfcff,#fff);
+  box-shadow: inset 0 1px 2px #1b325b10;
+  transition: border-color var(--prism-micro), box-shadow var(--prism-micro);
+}
+.prism-workspace-shell .prism-table th { background: linear-gradient(#f8faff,#ebeff7); }
+.prism-workspace-shell .prism-table-scroll { scrollbar-color: #a2aec1 #f1f5f9; }
+.prism-workspace-shell .prism-workspace-dialog {
+  z-index: var(--fusion-modal); background: #26385866;
+}
+.prism-workspace-shell .prism-workspace-dialog .prism-workspace-dialog { z-index: var(--fusion-nested); }
+.prism-workspace-shell .prism-workspace-dialog > :first-child {
+  background: #fff; border: 1px solid #fff;
+  box-shadow: 0 24px 70px #162c5852,0 1px 4px #24385329;
+}
+.prism-workspace-shell .prism-workspace-dialog > :first-child > .flex:first-child:has(> :is(h2,h3,h4), > div > :is(h2,h3,h4)) {
+  background: linear-gradient(120deg,var(--prism-tone-50),color-mix(in srgb,var(--fusion-c) 15%,white),#fff);
+}
+.fusion-subject-title { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--prism-tone-900); }
+.fusion-subject-title h3 { font-size: clamp(1rem,3.5vw,1.35rem); font-weight: 800; }
+.fusion-subject-list { display: grid; gap: 10px; max-height: 60vh; overflow: auto; padding: 2px 4px 10px; }
+.fusion-subject-card {
+  display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,.6fr); align-items: center; gap: 10px;
+  padding: 12px; border: 1px solid #fff; border-radius: 15px;
+  background: linear-gradient(120deg,#faf7ff,#f8fbff); box-shadow: var(--fusion-shadow); overflow-wrap: anywhere;
+}
+.fusion-subject-card:nth-child(even) { background: linear-gradient(120deg,#f3fbf7,#fbf8ff); }
+.fusion-subject-card > .prism-nav-glyph, .fusion-subject-title > .prism-nav-glyph {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; flex: none;
+  background: linear-gradient(145deg,#fff,#ddd6fe); color: #5b21b6; box-shadow: inset 0 1px #fff,0 2px 8px #7c3aed34;
+}
+.fusion-subject-name { font-size: .875rem; font-weight: 800; line-height: 1.38; }
+.fusion-subject-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; color: #475569; font-size: .6875rem; }
+.fusion-subject-meta span { padding: 3px 6px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; }
+.fusion-subject-course { padding: 6px 8px; border-radius: 9px; background: #ede9fe; color: #4c1d95; font-size: .75rem; font-weight: 700; }
+.fusion-helpdesk-queue { min-inline-size: 0; display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.fusion-ticket-card { flex: 0 0 auto; border: 1px solid var(--fusion-edge); border-radius: 16px; box-shadow: var(--fusion-shadow); overflow-wrap: anywhere; overflow: hidden; }
+.fusion-ticket-header { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding: 12px 15px; background: linear-gradient(120deg,var(--prism-tone-50),#fff); border-bottom: 1px solid var(--fusion-edge); }
+.fusion-ticket-header h4 { font-size: 1rem; font-weight: 800; }
+.fusion-ticket-header p, .fusion-ticket-body p { font-size: .8125rem; color: #475569; }
+.fusion-ticket-status { flex: none; max-width: min(44%, 125px); overflow-wrap: normal; text-align: center; font-size: .6875rem; }
+.fusion-ticket-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,.7fr) minmax(0,1.2fr); gap: 10px; padding: 12px 15px; }
+.fusion-ticket-body h5 { color: #334155; font-weight: 750; font-size: .75rem; margin-bottom: 5px; }
+.fusion-ticket-body strong { font-size: .8125rem; }
+.fusion-ticket-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 10px 15px; border-top: 1px solid var(--fusion-edge); background: #f8fafc; }
+.fusion-ticket-actions button { width: auto; padding-inline: 12px; font-size: .8125rem; }
+
+@media (max-width: 767px) {
+  .prism-workspace-shell .prism-sidebar[class] { height: 100%; margin: 0; z-index: var(--fusion-drawer); }
+  .prism-drawer-backdrop { z-index: var(--fusion-drawer-backdrop); }
+  .prism-workspace-shell .prism-workspace-bar { margin: 6px 7px 0; border-radius: 14px; }
+  .prism-sidebar[data-drawer-open="true"] .fusion-brand :is(img:first-child,.fusion-workspace-badge) { display: inline-flex; }
+  .prism-sidebar[data-drawer-open="true"] .fusion-brand img:nth-child(2) { display: none; }
+  .prism-workspace-shell .prism-workspace-hero { grid-template-columns: minmax(0,1fr) minmax(70px,36%); min-height: 120px; }
+  .prism-workspace-shell .prism-kpi-grid, .prism-workspace-shell[data-prism-role="admin"] .prism-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .prism-workspace-shell .prism-kpi-grid .prism-kpi { grid-column: auto; }
+  .prism-workspace-shell:not([data-prism-role="admin"]) .prism-kpi-grid .prism-kpi:last-child { grid-column: 1 / -1; }
+  .prism-workspace-shell .prism-kpi { min-height: 93px; padding: 9px; }
+  .prism-kpi-label .prism-nav-glyph { width: 27px; height: 27px; flex: none; }
+  .fusion-ticket-body { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .fusion-subject-card { grid-template-columns: auto minmax(0,1fr); }
+  .fusion-subject-course { grid-column: 2; }
+}
+@media (max-width: 420px) {
+  .fusion-ticket-body { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fusion-notification { animation: none; }
+  .prism-sidebar nav button:hover .prism-nav-glyph { scale: 1; }
+}
+
+
+.prism-workspace-shell .cc-sidebar-toggle { z-index: var(--fusion-navigation); }
+[data-fusion-module="schedule"] { --fusion-module-accent: #bae6fd; }
+[data-fusion-module="coursework"] { --fusion-module-accent: #ddd6fe; }
+[data-fusion-module="finance"] { --fusion-module-accent: #fef3c7; }
+[data-fusion-module="service"] { --fusion-module-accent: #ccfbf1; }
+[data-fusion-module="account"] { --fusion-module-accent: #e0e7ff; }
+[data-fusion-module="academic"] { --fusion-module-accent: #fce7f3; }
+.prism-workspace-shell [data-fusion-module].prism-workspace-dialog > :first-child > .flex:first-child:has(> :is(h2,h3,h4), > div > :is(h2,h3,h4)) {
+  background: linear-gradient(115deg,var(--prism-tone-50),var(--fusion-module-accent),#fff);
+}
+.fusion-kpi-halo { pointer-events: none; }
+.prism-workspace-shell .prism-workspace-hero img { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .prism-workspace-shell .prism-workspace-hero img { transition: transform 500ms ease; }
+  .prism-workspace-shell .prism-workspace-hero:hover img { transform: perspective(650px) rotateY(-5deg) translateY(-3px); }
+  .prism-kpi[data-featured]:hover::after { animation: fusion-beam 600ms ease-out; }
+}
+@keyframes fusion-beam { from { box-shadow: 0 0 0 2px #fff9; } to { box-shadow: 0 0 0 22px #fff2; } }
+
+.fusion-notification .fusion-notification-list > div { padding: 10px 14px; }
+.fusion-notification .fusion-notification-list p { overflow-wrap: anywhere; }
+.fusion-notification .fusion-notification-list .text-xs { font-size: .8125rem; }
+.fusion-notification .fusion-notification-list .text-\[11px\] { font-size: .75rem; }
+.fusion-notification .fusion-notification-list > div > div:last-child button {
+  padding: 5px 8px; min-height: 28px; border-radius: 8px; font-size: .6875rem;
+}
+.fusion-notification .fusion-notification-list > div > div:last-child button:hover { background: #fff1f2; color: #991b1b; }
+.fusion-subject-card { transition: box-shadow var(--prism-micro); }
+.fusion-subject-card:hover { box-shadow: inset 0 1px #fff,0 8px 16px -11px #6d28d9a0; }
+@media (max-width: 550px) {
+  .fusion-helpdesk-header { position: relative; flex-wrap: wrap; gap: 8px; padding-block: 12px; padding-inline-end: 48px !important; }
+  .fusion-helpdesk-header h3 { font-size: 1.0625rem; }
+  .fusion-helpdesk-header button[aria-label="Close"] { position: absolute; inset: 8px 4px auto auto; }
+  .fusion-helpdesk-header > div:last-child { margin-block: 0 4px; }
+  .prism-workspace-bar .prism-context-trail { gap: 2px; }
+}

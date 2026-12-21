@@ -1,0 +1,161 @@
+:root {
+  --signature-micro: 125ms;
+  --signature-control: 185ms;
+  --signature-popup: 210ms;
+  --signature-tab: 245ms;
+  --signature-enter: 285ms;
+  --signature-exit: 180ms;
+  --signature-sidebar: 280ms;
+  --signature-page: 310ms;
+  --signature-ease: cubic-bezier(.2,.7,.23,1);
+}
+
+button.phase5-close, .prism button.phase5-close, .prism-workspace-shell button.phase5-close {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 4px 9px;
+  border: 1px solid #fecaca; border-radius: 12px;
+  background: #fef2f2; color: #dc2626;
+  box-shadow: 0 3px 8px -6px #dc2626ab;
+  font-size: .8125rem; font-weight: 750;
+  transition: background-color var(--signature-micro), color var(--signature-micro), box-shadow var(--signature-control);
+}
+button.phase5-close svg { width: 17px; height: 17px; flex: none; transition: rotate var(--signature-control) var(--signature-ease), scale var(--signature-micro); }
+button.phase5-close:not(:disabled):hover { color: #b91c1c; background: #fee2e2; }
+button.phase5-close:not(:disabled):active { color: #b91c1c; background: #fecaca; transform: none; }
+button.phase5-close:not(:disabled):hover svg { rotate: 7deg; }
+button.phase5-close:not(:disabled):active svg { scale: .86; }
+button.phase5-close:disabled { opacity: .55; cursor: not-allowed; }
+button.phase5-close:focus-visible, .prism button.phase5-close:focus-visible, .prism-workspace-shell button.phase5-close:focus-visible {
+  outline: 2px solid #b91c1c; outline-offset: 2px;
+}
+.prism-workspace-shell button.phase5-close.prism-drawer-close { display: none; }
+@media (max-width: 767px) {
+  .prism-workspace-shell button.phase5-close.prism-drawer-close { display: inline-flex; }
+}
+
+.prism-workspace-shell .prism-workspace-dialog:not(.prism-quiz-session) {
+  background: #24355254; animation: signature-veil var(--signature-enter) var(--signature-ease);
+}
+.prism-workspace-shell .prism-workspace-dialog:not(.prism-quiz-session) > :first-child {
+  animation: signature-dialog var(--signature-enter) var(--signature-ease);
+  border-radius: 21px;
+  box-shadow: 0 20px 65px -21px #24355291, 0 2px 8px #24355224;
+}
+.prism-workspace-shell .prism-workspace-dialog > :first-child > .flex:first-child:has(> :is(h2,h3,h4), > div > :is(h2,h3,h4), > .phase5-dialog-heading) {
+  gap: 10px; padding: 9px 12px; flex: none; border: 1px solid #fff; border-radius: 15px;
+  box-shadow: inset 0 1px #fff, 0 8px 18px -18px #28345d70;
+}
+.prism-workspace-shell .prism-workspace-dialog > :first-child > .flex:first-child:has(> .phase5-dialog-heading) {
+  background: linear-gradient(110deg,#f3e8ff,#f5f3ff 55%,#f2fbfa);
+}
+.phase5-dialog-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.phase5-dialog-heading img { width: 41px; height: 41px; object-fit: contain; flex: none; }
+.phase5-dialog-heading h3 { font-size: clamp(1rem, 3vw, 1.3rem); line-height: 1.2; font-weight: 800; letter-spacing: -.035em; }
+.prism-dialog[open] { animation: signature-dialog var(--signature-enter) var(--signature-ease); }
+.prism-dialog::backdrop { background: #24355254; animation: signature-veil var(--signature-enter) ease-out; }
+.phase5-confirmation {
+  transition: opacity var(--signature-exit), display var(--signature-exit) allow-discrete,
+    overlay var(--signature-exit) allow-discrete;
+  opacity: 0;
+}
+.phase5-confirmation[open] { opacity: 1; animation: signature-dialog var(--signature-enter) var(--signature-ease); }
+.phase5-confirmation::backdrop {
+  background: #24355254; opacity: 0;
+  transition: opacity var(--signature-exit), display var(--signature-exit) allow-discrete,
+    overlay var(--signature-exit) allow-discrete;
+}
+.phase5-confirmation[open]::backdrop { opacity: 1; animation: signature-veil var(--signature-enter) ease-out; }
+.phase5-confirmation:not([open]), .phase5-confirmation:not([open])::backdrop { pointer-events: none; }
+.fusion-notification { animation: signature-popup var(--signature-popup) var(--signature-ease); }
+.phase5-notification-head { min-height: 54px; }
+.phase5-exit-host {
+  position: fixed !important; inset: 0; z-index: calc(var(--fusion-modal) - 1);
+  min-height: 0 !important; height: auto !important; background: none !important;
+  pointer-events: none !important;
+}
+.phase5-exit-host[data-exit-kind="popover"] { z-index: calc(var(--fusion-notification) - 1); }
+.phase5-exit-host[data-exit-nested="true"] { z-index: calc(var(--fusion-nested) - 1); }
+.phase5-exit-host[data-exit-kind="native"] { background: #24355254 !important; }
+.phase5-exit-host .phase5-exit-copy, .phase5-exit-host .phase5-exit-copy * { animation: none !important; transition: none !important; pointer-events: none !important; }
+
+@keyframes signature-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes signature-dialog { from { opacity: 0; translate: 0 10px; scale: .985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes signature-popup { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes signature-page { from { opacity: .4; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+
+.prism-workspace-shell .prism-overview > .prism-workspace-hero { animation: signature-page var(--signature-page) var(--signature-ease); }
+.prism-workspace-shell .prism-sidebar[class] { transition: width var(--signature-sidebar) var(--signature-ease), flex-basis var(--signature-sidebar) var(--signature-ease); }
+.prism-workspace-shell .prism-sidebar nav button { transition: background-color var(--signature-control), color var(--signature-micro), box-shadow var(--signature-control); }
+.prism-workspace-shell .prism-sidebar nav button.bg-white .prism-nav-glyph { box-shadow: 0 3px 8px -3px var(--prism-tone-400); }
+@media (max-width: 767px) {
+  .prism-workspace-shell .prism-sidebar[data-drawer-open] {
+    position: fixed !important; inset: 0 auto 0 0;
+    width: min(280px, calc(100% - 40px)); height: 100dvh; flex: none;
+    display: flex; visibility: hidden; opacity: 0; translate: -12px 0; pointer-events: none;
+    transition: visibility var(--signature-exit) allow-discrete, opacity var(--signature-exit), translate var(--signature-exit);
+  }
+  .prism-workspace-shell .prism-sidebar[data-drawer-open="true"] {
+    visibility: visible; opacity: 1; translate: 0 0; pointer-events: auto;
+    animation: signature-page var(--signature-sidebar) var(--signature-ease);
+  }
+}
+.prism-workspace-shell [role="tabpanel"] { animation: signature-page var(--signature-tab) var(--signature-ease); }
+.prism-workspace-shell .prism-overview > *,
+.prism-workspace-shell .prism-bento > * { min-width: 0; }
+.prism-workspace-shell .prism-kpi-label strong { overflow-wrap: anywhere; }
+.prism-workspace-shell :is(.prism-field, .cc-fees input, .cc-fees select):focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--prism-action) 15%,transparent);
+}
+.prism-workspace-shell .prism-table th { color: #263757; font-size: .73rem; }
+.prism-workspace-shell .prism-table tbody tr { transition: background-color var(--signature-micro); }
+.prism-workspace-shell .prism-kpi-label strong { color: #34435b; }
+.prism-workspace-shell .prism-kpi-value { letter-spacing: -.055em; }
+.prism-workspace-shell .prism-control:not(.phase5-close) { transition: background-color var(--signature-micro), color var(--signature-micro), box-shadow var(--signature-control); }
+.prism-workspace-shell .prism-control:not(.phase5-close):active { transform: none; box-shadow: inset 0 1px 3px #13244624; }
+.phase5-quiz-list { display: grid; gap: 10px; align-content: start; min-height: 0; overflow: auto; padding: 2px 3px 9px; }
+.phase5-quiz-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid #e9d5ff; border-radius: 16px; background: linear-gradient(125deg,#faf5ff,#fff 60%,#f5f3ff); transition: border-color var(--signature-control), box-shadow var(--signature-control); }
+.phase5-quiz-card:focus-within, .phase5-quiz-card:hover { border-color: #d8b4fe; box-shadow: 0 7px 17px -13px #6d28d9; }
+.phase5-quiz-card:nth-child(even) { background: linear-gradient(120deg,#eff6ff,#fff,#faf5ff); }
+.phase5-quiz-card h4 { color: #231242; font-weight: 800; overflow-wrap: anywhere; font-size: .9rem; }
+.phase5-quiz-meta, .phase5-quiz-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.phase5-quiz-meta span { background: #f0e9ff; border: 1px solid #e9d5ff; padding: 3px 7px; border-radius: 10px; font-size: .72rem; color: #4c1d95; overflow-wrap: anywhere; }
+.phase5-quiz-dates span { padding: 4px 6px; font-size: .72rem; color: #475569; border-left: 2px solid #ddd6fe; }
+.phase5-quiz-card > button { white-space: nowrap; }
+.phase5-attendance-fields { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 10px; }
+.phase5-attendance-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; background: #fff; border-radius: 10px; }
+.phase5-attendance-row:hover { background: #f5f3ff; }
+.phase5-attendance-row button { min-height: 36px; padding-inline: 9px; }
+
+.prism-workspace-shell .cc-fee-admin-stats article {
+  border: 1px solid #e3e9f2; border-radius: 15px; box-shadow: var(--fusion-shadow);
+  background: linear-gradient(145deg,#fff,var(--phase5-fee-tint,#f5f3ff));
+}
+.cc-fee-admin-stats article:nth-child(2) { --phase5-fee-tint: #dcfce7; }
+.cc-fee-admin-stats article:nth-child(3) { --phase5-fee-tint: #fef3c7; }
+.cc-fee-admin-stats article:nth-child(4) { --phase5-fee-tint: #ffe4e6; }
+.cc-fee-admin-stats article:nth-child(5) { --phase5-fee-tint: #dbeafe; }
+.prism-workspace-shell .cc-fee-admin-stats article > strong { font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.prism-workspace-shell .cc-fee-admin-stats .cc-fee-stat-icon { box-shadow: inset 0 1px #fff, 0 4px 9px -7px #142047a0; }
+.phase5-fees-heading { display: flex; align-items: center; gap: 9px; }
+.phase5-fees-heading img { width: 36px; height: 36px; flex: none; object-fit: contain; }
+.cc-fee-hero.phase5-fees-header { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: start; gap: 12px; }
+.cc-fee-summary-card .cc-fee-progress { background: #e2e8f0; box-shadow: inset 0 1px 2px #162c581c; }
+.cc-fee-summary-card .cc-fee-progress span { background: linear-gradient(90deg,#047857,#0d9488); }
+@media (max-width: 460px) {
+  .cc-fee-hero.phase5-fees-header { grid-template-columns: minmax(0,1fr) auto; }
+  .phase5-fees-header > .cc-fee-hero-actions { grid-column: 1 / -1; grid-row: 2; justify-content: start; }
+  .phase5-fees-header > .phase5-close { grid-column: 2; grid-row: 1; }
+  .phase5-quiz-heading { flex-wrap: wrap; }
+  .phase5-quiz-heading > :last-child { width: 100%; justify-content: space-between; }
+  .phase5-quiz-card { grid-template-columns: minmax(0,1fr); }
+  .phase5-quiz-card > button { justify-self: start; }
+  .phase5-attendance-fields { grid-template-columns: minmax(0,1fr); }
+  .phase5-dialog-heading img { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase5-exit-host { display: none !important; }
+  button.phase5-close, button.phase5-close svg,
+  .prism-workspace-shell .prism-sidebar[data-drawer-open], .fusion-notification,
+  .phase5-confirmation, .phase5-confirmation::backdrop { animation: none !important; transition: none !important; }
+  button.phase5-close:hover svg { rotate: 0deg; scale: 1; }
+}

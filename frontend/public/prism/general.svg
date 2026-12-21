@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".39" stop-color="#e8e4ff"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e8e4ff"/><stop offset=".64" stop-color="#67e8f9"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#6366f1" stop-opacity=".24"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="294" cy="272" rx="205" ry="35" fill="url(#shadow)"/>
+<path d="M29 205c129 67 244-78 366-94 61-8 99 8 137 43M61 225c130 50 223-74 334-87 52-7 90 6 122 23" stroke="#6366f1" stroke-opacity=".25"/>
+<path d="M93 150 283 25l169 48 45 97-189 114-154-32z" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-width="2"/>
+<path d="m104 131 179-106 158 49-146 93L173 200z" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+<path d="m104 131 69 69 122-33-21 63-117 35-64-61z" fill="url(#facet)" stroke="#fff" stroke-width="2"/>
+<path d="m283 25 51 73-39 69 146-93-111-11z" fill="#a5f3fc" fill-opacity=".66" stroke="#fff"/>
+<path d="m274 230 21-63 146-93 56 96-118 82-102 26-120-13z" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+<path d="m295 167 146-93 56 96-118 82 32-82-31-33z" fill="#818cf8" fill-opacity=".27" stroke="#fff"/>
+<path d="m38 103 36-28 38 15-16 31-40 9zM455 34l28-18 31 13-18 28-35-2zM465 235l34-16 25 15-19 29-33-6z" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+<path d="M123 61h12m-6-6v12m389 32h16m-8-8v16M58 245h12m-6-6v12" stroke="#6366f1" stroke-opacity=".57" stroke-linecap="round"/>
+</svg>

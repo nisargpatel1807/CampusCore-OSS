@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".39" stop-color="#f3e8ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3e8ff"/><stop offset=".64" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#6d28d9" stop-opacity=".24"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="294" cy="272" rx="205" ry="35" fill="url(#shadow)"/>
+<path d="M62 222c99 47 225 56 422 5M87 97c27-40 107-60 174-59" stroke="#a78bfa" stroke-opacity=".43"/>
+<g transform="rotate(-11 255 213)"><path d="m111 201 210-30 116 43-211 37-115-39z" fill="url(#facet)"/><path d="m111 212 115 39 211-37v24l-211 40-115-41z" fill="url(#glass)" stroke="#fff"/><path d="m111 232 115 39 211-38v11l-211 39-115-40z" fill="#7c3aed"/><path d="m124 222 102 36 197-36" stroke="#a78bfa" opacity=".55"/></g>
+<g transform="rotate(8 260 165)"><path d="m103 157 203-34 99 35-203 41z" fill="url(#facet)"/><path d="m103 157 99 42 203-41v27l-203 42-99-42z" fill="url(#glass)" stroke="#fff"/><path d="m103 180 99 42 203-41v8l-203 44-99-44z" fill="#6d28d9"/></g>
+<path d="M141 63c48-23 88-10 131 18 41-26 81-35 130-20l-11 82c-40-13-81-4-119 20-42-26-83-33-121-18z" fill="url(#facet)" stroke="#fff" stroke-width="3"/><path d="M149 55c44-18 85-8 123 19 40-25 80-31 122-20l-9 79c-40-9-77-3-113 21-37-23-75-30-114-19z" fill="#fff" stroke="#ddd6fe" stroke-width="2"/>
+<path d="M272 74v80m-104-76c29-4 58 3 81 18m-79-5c27-3 52 3 75 16m-72-2c25-1 49 5 69 16m51-25c26-15 50-20 80-17m-77 29c24-13 46-18 73-16" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+<path d="m429 103 44-64 10-2 4 10-45 65-17 10z" fill="url(#facet)" stroke="#fff" stroke-width="2"/><path d="M102 61v22m-11-11h22m337 69v17m-8-8h17" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+</svg>

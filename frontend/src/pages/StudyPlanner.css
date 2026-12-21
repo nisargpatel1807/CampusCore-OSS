@@ -1,0 +1,52 @@
+.prism-workspace-shell.prism-planner {
+  display: block;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+.prism-workspace-shell.prism-planner .prism-overview {
+  overflow: visible;
+  min-height: 0;
+  max-width: 1040px;
+  padding: clamp(12px, 2.5vw, 28px);
+}
+.planner-stages { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 14px; }
+.planner-stages a {
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: .825rem;
+  font-weight: 700;
+  color: #154979;
+  background: #eaf6ff;
+  border: 1px solid #cce4f6;
+  border-radius: 9px;
+}
+.prism-planner [id^=planner-] { scroll-margin-top: 76px; }
+.planner-exams h2 { font-size: 1.125rem; color: #152840; font-weight: 750; }
+.planner-drop {
+  display: grid;
+  gap: 8px;
+  margin-block: 10px;
+  background: linear-gradient(125deg, #eff9ff, #f9fdff 80%);
+  border: 1px dashed #76aaca;
+  border-radius: 12px;
+  padding: 14px;
+}
+.planner-drop small { display: block; color: #3b5369; margin-top: 2px; }
+.planner-drop input { max-width: 100%; }
+.planner-drop input::file-selector-button { margin-inline-end: 8px; padding: 6px 9px; background: #e4f1fd; border-radius: 6px; }
+.planner-exams .prism-control { min-height: 38px; padding: 7px 12px; }
+.planner-exams .prism-control:disabled { opacity: .65; cursor: default; }
+.planner-exam-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.planner-exam-actions span { overflow-wrap: anywhere; font-size: .85rem; }
+.planner-exams [role=status], .planner-exam-error { margin-top: 8px; }
+.planner-exam-error { color: #a3193a; }
+.planner-exam-preview { margin-top: 14px; display: grid; gap: 8px; }
+.planner-exam-preview h3 { font-size: .95rem; font-weight: 700; }
+.planner-exam-preview > button { justify-self: start; }
+.planner-exam-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .5fr) auto; gap: 8px; }
+.planner-exam-row .prism-field { min-width: 0; min-height: 39px; padding: 5px 8px; }
+@media (max-width: 530px) {
+  .planner-exam-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .planner-exam-row input:first-child { grid-column: 1/-1; }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 122" fill="none">
+  <defs>
+    <linearGradient id="crystal" x1="65" y1="19" x2="205" y2="126" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d9d4ff"/><stop offset="1" stop-color="#78ded9"/></linearGradient>
+    <linearGradient id="page" x1="74" y1="49" x2="168" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#fafbff"/><stop offset="1" stop-color="#e3e4ff"/></linearGradient>
+    <linearGradient id="rib" x1="20" y1="44" x2="270" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#69d9ee" stop-opacity="0"/><stop offset=".5" stop-color="#a99bf1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M10 98C78 124 241 16 298 31c24 6-32 44-101 66-60 19-118 25-130 15-10-7 35-36 67-48" stroke="url(#rib)" stroke-width="1.6"/>
+  <ellipse cx="173" cy="106" rx="85" ry="10" fill="#786bc6" opacity=".12"/>
+  <path d="m81 78 83-27 94 26-84 32z" fill="url(#crystal)" stroke="#b4ace8"/>
+  <path d="m81 74 83-28 94 27-84 31z" fill="#a899eb" stroke="#8d87c7"/>
+  <path d="M88 71c29-20 47-25 76-22 32-12 59-8 87 17l-77 31c-31-1-57-10-86-26Z" fill="url(#page)" stroke="#b4ace8"/>
+  <path d="m164 49 10 48m-63-25c15-8 30-11 47-10m-36 16c14-6 27-8 37-8m20-10c19-6 35-5 48 1m-46 7c16-5 27-4 36 1" stroke="#aaa1df" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="m213 13 14 5 5 14-15 15-16-7-5-14z" fill="url(#crystal)" stroke="#b4ace8"/>
+  <path d="m206 29 5 5 11-12" stroke="#6d58bc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m139 21 4 8 8 4-8 4-4 8-4-8-8-4 8-4zM270 53l3 5 5 3-5 3-3 5-3-5-5-3 5-3z" fill="#fff"/>
+</svg>

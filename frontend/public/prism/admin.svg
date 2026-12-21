@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".39" stop-color="#ffe4e6"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe4e6"/><stop offset=".64" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#be123c" stop-opacity=".24"/><stop offset="1" stop-color="#be123c" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="294" cy="272" rx="205" ry="35" fill="url(#shadow)"/>
+<path d="M83 243h392M133 263h284" stroke="#fb7185" opacity=".35"/>
+<path d="m70 200 44-68 48 11 37 71-74 51z" fill="url(#glass)" stroke="#fff" stroke-width="2"/><path d="m70 200 44-68 11 133zM114 132l48 11 37 71-74 51z" fill="url(#facet)" opacity=".67"/>
+<g transform="rotate(-8 270 145)"><rect x="139" y="50" width="265" height="183" rx="23" fill="url(#facet)"/><rect x="131" y="40" width="265" height="183" rx="23" fill="#fff" fill-opacity=".93" stroke="#fff" stroke-width="2"/>
+<path d="M153 83h221M170 168h184m-184-28h184m-184-28h184" stroke="#fecdd3"/><circle cx="157" cy="63" r="5" fill="#fb7185"/><path d="M172 63h41" stroke="#fda4af" stroke-width="5" stroke-linecap="round"/>
+<path d="M182 179v-25h27v25zm41 0v-38h27v38zm41 0v-55h27v55zm41 0v-73h27v73z" fill="url(#glass)"/>
+<path d="m179 150 46-19 36 3 42-32 43-12" stroke="#be123c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="346" cy="90" r="5" fill="#be123c"/></g>
+<path d="m373 226 43-103 36-13 46 67-36 77-44 17z" fill="url(#glass)" stroke="#fff" stroke-width="2"/><path d="m416 123 2 148-45-45zM452 110l46 67-36 77-23-78z" fill="url(#facet)" opacity=".8"/><path d="m416 123 23 53 23 78" stroke="#fff" stroke-width="2"/>
+<path d="m451 57 15-18 20 9-6 21-20 2z" fill="url(#glass)" stroke="#fff"/>
+</svg>

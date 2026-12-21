@@ -1,0 +1,137 @@
+:root {
+  --workspace-workflow-layer: 1150;
+  --workspace-popover-layer: 1200;
+  --workspace-header-modal-layer: 1300;
+}
+.prism-workspace-shell.workspace-overlay-root {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  height: auto;
+  pointer-events: none;
+  background: transparent !important;
+}
+.workspace-overlay-workflow { z-index: var(--workspace-workflow-layer); }
+.workspace-overlay-workflow > .prism-workspace-dialog { pointer-events: auto; }
+.workspace-overlay-popover { z-index: var(--workspace-popover-layer); }
+.workspace-overlay-modal { z-index: var(--workspace-header-modal-layer); }
+.workspace-overlay-root .workspace-anchored-panel {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto auto auto var(--overlay-left);
+  top: var(--overlay-anchor-y);
+  width: var(--overlay-width);
+  max-height: var(--overlay-height);
+  margin: 0;
+  pointer-events: auto;
+  background: #fff;
+  color: var(--signature8-ink);
+  outline-offset: -3px;
+  overscroll-behavior: contain;
+}
+.workspace-overlay-root .workspace-anchored-panel:not([data-placement]) { visibility: hidden; }
+.workspace-overlay-root .workspace-anchored-panel[data-placement=above] { transform: translateY(-100%); }
+.workspace-overlay-root .workspace-profile-panel {
+  border: 1px solid var(--signature8-border);
+  border-radius: 12px;
+  padding: 5px;
+  overflow: auto;
+  box-shadow: 0 12px 36px #0f172a30;
+  animation: workspace-popover-in 160ms ease-out both;
+}
+.workspace-profile-panel ul { list-style: none; margin: 0; padding: 0; }
+.workspace-profile-panel button {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  text-align: left;
+  border-radius: 8px;
+  font-size: .875rem;
+}
+.workspace-profile-panel button:hover { background: var(--signature8-soft); }
+.workspace-profile-panel .signature8-help-mobile { display: none; }
+.workspace-overlay-root .fusion-notification .fusion-notification-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.workspace-overlay-root .signature8-notification-head {
+  flex: none;
+  background: var(--workspace-topbar, #f8fafc);
+}
+.prism-workspace-shell .signature8-profile-trigger { cursor: pointer; }
+.signature8-profile-trigger[aria-expanded=true] { background: var(--signature8-soft); }
+
+.prism-workspace-shell .workspace-header-dialog {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  pointer-events: auto;
+  background: #0f172a60;
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: workspace-backdrop-in 160ms ease-out both;
+}
+.workspace-overlay-root.prism-workspace-shell .workspace-header-dialog.prism-workspace-dialog > .signature8-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(86dvh, calc(100dvh - 24px));
+  max-height: min(86dvh, calc(var(--workspace-visual-height, 100dvh) - 24px));
+  padding: 0;
+  margin: 0;
+  width: min(100%, 690px);
+  overflow: hidden;
+  border: 1px solid var(--signature8-border);
+  border-radius: 20px;
+  animation: workspace-popover-in 180ms ease-out both;
+}
+.workspace-header-dialog .signature8-dialog-header {
+  position: static;
+  flex: none;
+  margin: 0;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--signature8-border);
+  background: var(--workspace-topbar, #f8fafc);
+}
+.workspace-header-dialog-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 14px 18px 18px;
+}
+.workspace-header-dialog-body .signature8-search-list { overflow: visible; }
+.workspace-header-dialog-body input[type=search] { background: #fff; }
+.phase5-exit-host[data-exit-kind=header] { z-index: calc(var(--workspace-header-modal-layer) - 1); }
+@media(max-width:420px) {
+  .workspace-profile-panel .signature8-help-mobile { display: list-item; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .workspace-overlay-root .workspace-anchored-panel,
+  .prism-workspace-shell .workspace-header-dialog,
+  .workspace-overlay-root .workspace-header-dialog > .signature8-dialog { animation: none !important; }
+}
+@keyframes workspace-popover-in { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+@keyframes workspace-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.prism-workspace-shell .workspace-header-dialog {
+  inset: auto;
+  top: var(--workspace-visual-top, 0px);
+  left: var(--workspace-visual-left, 0px);
+  width: var(--workspace-visual-width, 100%);
+  height: var(--workspace-visual-height, 100%);
+  box-sizing: border-box;
+}
+
+.workspace-sidebar-footer{display:grid;flex:none;gap:4px;padding-block:6px;border-top:1px solid #ffffff2e}
+.workspace-sidebar-footer button{display:flex;align-items:center;gap:10px;padding:8px 9px;min-height:36px;border-radius:8px;color:#fff;text-align:start;font-size:.82rem;font-weight:650}
+.workspace-sidebar-footer button:hover{background:#ffffff21}
+.prism-sidebar.cc-sidebar-collapsed:not([data-drawer-open=true]) .workspace-sidebar-footer button{justify-content:center}
+.prism-sidebar.cc-sidebar-collapsed:not([data-drawer-open=true]) .workspace-sidebar-footer span{display:none}

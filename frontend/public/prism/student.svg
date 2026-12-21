@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".39" stop-color="#bae6fd"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#bae6fd"/><stop offset=".64" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#0369a1" stop-opacity=".24"/><stop offset="1" stop-color="#0369a1" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="294" cy="272" rx="205" ry="35" fill="url(#shadow)"/>
+<path d="M39 236c90 26 164 18 239-19 98-48 169-62 244-32-56 11-107 58-180 75-122 28-241 8-303-24z" fill="url(#glass)" opacity=".66"/><path d="M45 236c96 22 164 15 230-19 94-49 166-58 244-31" stroke="#38bdf8" stroke-opacity=".55"/>
+<g transform="rotate(-12 215 170)"><rect x="123" y="105" width="186" height="145" rx="23" fill="url(#facet)" stroke="#fff" stroke-width="2"/><rect x="132" y="94" width="177" height="143" rx="22" fill="#fff" stroke="#bae6fd" stroke-width="2"/><path d="M157 123h126m-126 87h71" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+<path d="M170 147c20-8 36-1 51 9 15-10 31-17 51-9v43c-20-7-36 0-51 10-15-10-31-17-51-10z" fill="url(#glass)" stroke="#38bdf8" stroke-width="2"/><path d="M221 157v42" stroke="#38bdf8" stroke-width="2"/></g>
+<path d="m229 81 104-42 110 47-108 54z" fill="url(#facet)" stroke="#fff" stroke-width="2"/><path d="m229 81 104-42 2 101z" fill="url(#glass)" opacity=".85"/><path d="m271 112 64 32 65-32v40c-40 26-91 25-129 0z" fill="#0369a1"/><path d="M427 93v60" stroke="#0369a1" stroke-width="4" stroke-linecap="round"/><path d="m427 149 8 12-8 10-8-10z" fill="#38bdf8"/>
+<path d="m391 217-3 47-18-13-21 3 16-48m34 7 24 42 9-19 21-4-30-34" fill="url(#facet)" stroke="#fff" stroke-width="2"/><circle cx="397" cy="206" r="32" fill="url(#glass)" stroke="#fff" stroke-width="2"/><path d="m397 186 6 12 14 2-10 10 2 14-12-7-13 7 3-14-10-10 14-2z" fill="#0369a1"/>
+<path d="M99 60v18m-9-9h18m376 44v18m-9-9h18" stroke="#0284c7" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+</svg>
